@@ -17,7 +17,9 @@ React + Vite + Tailwind. Fully static: no server, no database, no API keys. Depl
 │   ├── lib/helpers.js             # asset() base-path helper, tel/WhatsApp links
 │   ├── components/                # one file per section
 │   ├── App.jsx  main.jsx  index.css
-├── index.html                     # SEO tags + AutoRepair JSON-LD
+│   └── seo.js                     # titles aside, all SEO tags + AutoRepair JSON-LD
+├── scripts/prerender.mjs          # after the build: writes real HTML for / and /mr/, sitemap, robots
+├── index.html                     # page shell
 ├── vite.config.js                 # `base` logic
 ├── tailwind.config.js  postcss.config.js
 └── package.json
@@ -38,6 +40,15 @@ npm run preview    # serves the built dist/
 
 Open `src/content.js`. Business facts (phone, address, hours) are at the top; English is `content.en`, Marathi is `content.mr`. Keep both in the same order.
 Anything marked `[CONFIRM WITH OWNER]` must be checked before launch (the review wording for Rudra Travelsplash, which is a short paraphrase).
+
+## Languages, SEO and pre-rendering
+
+English lives at `/` and Marathi at `/mr/`. `npm run build` renders both to plain HTML, so search engines and link previews see all the text without running JavaScript; React then takes over in the browser.
+
+- Page titles: `meta.title` in `src/content.js`. Descriptions, social tags and structured data: `src/seo.js`.
+- Canonical, social and sitemap URLs use `SITE_URL`. The deploy workflow fills it in from GitHub Pages, custom domain included.
+- Components must render the same at build time and on first load. Anything that depends on the visitor (time, screen size, storage) belongs in `useEffect`.
+- The WhatsApp/social share image is `public/og-image.jpg` (1200×630).
 
 ## How the base path works
 
@@ -81,7 +92,7 @@ The workflow runs `npm ci`, builds, and deploys with `actions/configure-pages`, 
 
 - Owner name (Ravi appears only inside a customer review, so it is not used elsewhere).
 - Whether to add prices, years in business, warranties or certifications (none are shown).
-- The Google reviews link in `src/content.js` (`links.googleReviews`). If it does not open the reviews panel, paste the "Share" link from the Google Business Profile.
+- The Google link in `src/content.js` (`links.googleProfile`) opens the right business. If not, paste the "Share" link from the Google Business Profile.
 - Which other brands to list (only Kia is named, and nothing is called "authorised").
 
 ## Notes

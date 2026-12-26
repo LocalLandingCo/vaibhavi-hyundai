@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { business, links } from '../content'
 import { CloseIcon, InstagramIcon, MenuIcon } from './Icons'
 import { LogoMark } from './Logo'
+import { langHref } from '../lib/helpers'
 
 // Section links show inline from 900px; below that they sit behind a menu button.
-export default function Header({ t, lang, setLang }) {
+export default function Header({ t, lang, switchLang }) {
   const [open, setOpen] = useState(false)
   const next = lang === 'en' ? 'mr' : 'en'
 
@@ -38,15 +39,20 @@ export default function Header({ t, lang, setLang }) {
           ))}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setLang(next)}
+        <a
+          href={langHref(next)}
+          hrefLang={next}
+          onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return // let "open in new tab" work
+            e.preventDefault()
+            switchLang(next)
+          }}
           aria-label={t.ui.toggleLabel}
           className="shrink-0 rounded-full border border-slate-300 px-2.5 py-1.5 text-sm font-semibold sm:px-3 text-slate-700 hover:bg-slate-100"
         >
           {/* The label is in the other language. */}
           <span lang={next}>{t.ui.toggleTo}</span>
-        </button>
+        </a>
 
         <a
           href={links.instagram}

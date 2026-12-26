@@ -23,7 +23,7 @@ export default function WhyUs({ t }) {
         href={waLink(w.waMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn-lift mt-8 inline-flex items-center gap-2 rounded-xl bg-wa px-6 py-3 font-bold text-white hover:bg-wa-dark"
+        className="btn-lift mt-8 inline-flex items-center gap-2 rounded-xl bg-wa px-6 py-3 font-bold text-ink hover:bg-wa-dark"
       >
         <WhatsAppIcon /> {w.cta}
       </a>

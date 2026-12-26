@@ -19,7 +19,8 @@ export default {
         cream: '#FFF7E8', // soft section background
         line: '#F2DDB0', // borders on cream
         ink: '#10302E',
-        wa: { DEFAULT: '#25D366', dark: '#1ebe5b' },
+        // WhatsApp green needs dark (ink) text on it; use `wa-link` for green text on white.
+        wa: { DEFAULT: '#25D366', dark: '#1ebe5b', link: '#0B7A3B' },
       },
       fontFamily: {
         sans: [

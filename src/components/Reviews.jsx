@@ -1,5 +1,6 @@
 import Section from './Section'
 import { Stars } from './Icons'
+import { business, links } from '../content'
 import { kmTag } from '../lib/helpers'
 
 // Note: individual star ratings per review are not known, so we only show the
@@ -11,9 +12,12 @@ export default function Reviews({ t }) {
   return (
     <Section id="reviews" km={kmTag(t, 5)} title={r.title} subtitle={r.subtitle} tone="soft">
       <div className="mb-6 flex flex-wrap items-center gap-3">
-        <Stars count={5} className="text-accent" />
+        <Stars value={Number(business.rating)} className="text-accent" />
         <span className="font-bold text-ink">{r.overall}</span>
-        <span className="text-sm text-slate-500">{r.overallNote}</span>
+        <span className="text-sm text-slate-600">{r.overallNote}</span>
+        <a href={links.googleProfile} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-brand-700 hover:underline">
+          {r.readAll}
+        </a>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3">

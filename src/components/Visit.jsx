@@ -1,11 +1,12 @@
 import Section from './Section'
 import { business, links } from '../content'
 import { telLink, waLink, kmTag } from '../lib/helpers'
+import { useIndiaNow } from '../lib/hooks'
 import { PhoneIcon, PinIcon, WhatsAppIcon } from './Icons'
 
 export default function Visit({ t }) {
   const v = t.visit
-  const today = new Date().getDay()
+  const today = useIndiaNow()?.day
   // Show Monday first, Sunday last.
   const order = [1, 2, 3, 4, 5, 6, 0]
 
@@ -41,7 +42,7 @@ export default function Visit({ t }) {
                 href={waLink(t.hero.waMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-5 py-3 font-bold text-white hover:bg-wa-dark"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-5 py-3 font-bold text-ink hover:bg-wa-dark"
               >
                 <WhatsAppIcon /> {v.waCta}
               </a>
