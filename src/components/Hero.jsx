@@ -25,11 +25,11 @@ const SLOW = ['slow-2g', '2g', '3g']
 // only starts after the page has finished loading, so it never competes with text, fonts or
 // the poster. Skipped entirely (poster only) for reduced motion, data saver and slow networks.
 function HeroVideo() {
-  const [phone] = useState(() => window.matchMedia(PHONE).matches)
   const [src, setSrc] = useState(null)
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
+    const phone = window.matchMedia(PHONE).matches
     const conn = navigator.connection
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (conn?.saveData || SLOW.includes(conn?.effectiveType)) return
@@ -51,15 +51,17 @@ function HeroVideo() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-      {/* Chosen in JS rather than with <picture>: React sets the img src before the <source>
-          is attached, so both posters would download. Matches the preload in index.html. */}
-      <img
-        src={asset(phone ? 'videos/hero-poster-mobile.jpg' : 'videos/hero-poster.jpg')}
-        alt=""
-        fetchpriority="high"
-        decoding="async"
-        className="hero-settle h-full w-full object-cover"
-      />
+      {/* Same media query as the preloads in index.html, so only one poster downloads. */}
+      <picture className="contents">
+        <source media={PHONE} srcSet={asset('videos/hero-poster-mobile.jpg')} />
+        <img
+          src={asset('videos/hero-poster.jpg')}
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+          className="hero-settle h-full w-full object-cover"
+        />
+      </picture>
       {src && (
         <video
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
@@ -93,14 +95,14 @@ export default function Hero({ t }) {
         <div className="pb-0 md:pb-24">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm ring-1 ring-white/25">
             <span className="relative flex h-2.5 w-2.5">
-              {status.open && (
+              {status?.open && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75 motion-reduce:hidden" />
               )}
-              <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${status.open ? 'bg-green-400' : 'bg-red-400'}`} />
+              <span className={`relative inline-flex h-2.5 w-2.5 rounded-full ${!status ? 'bg-slate-300' : status.open ? 'bg-green-400' : 'bg-red-400'}`} />
             </span>
             <span>
-              <strong className="font-semibold">{status.head}</strong>
-              <span className="text-brand-100">, {status.tail}</span>
+              <strong className="font-semibold">{status ? status.head : t.visit.openHours}</strong>
+              {status && <span className="text-brand-100">, {status.tail}</span>}
             </span>
           </span>
 
@@ -126,7 +128,7 @@ export default function Hero({ t }) {
               href={waLink(h.waMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-lift inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-6 py-3.5 text-base font-bold text-white shadow-lg hover:bg-wa-dark"
+              className="btn-lift inline-flex items-center justify-center gap-2 rounded-xl bg-wa px-6 py-3.5 text-base font-bold text-ink shadow-lg hover:bg-wa-dark"
             >
               <WhatsAppIcon /> {h.ctaWhatsapp}
             </a>

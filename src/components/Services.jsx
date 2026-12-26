@@ -74,7 +74,7 @@ export default function Services({ t }) {
                     href={waLink(`${t.hero.waMessage} (${item.title})`)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-wa-dark hover:underline"
+                    className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-wa-link hover:underline"
                   >
                     <WhatsAppIcon width={16} height={16} /> {t.ui.askAbout}
                   </a>

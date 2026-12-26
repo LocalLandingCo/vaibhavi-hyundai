@@ -30,18 +30,17 @@ export const prices = {}
 
 // Links derived from the facts above (no API keys needed).
 export const links = {
-  instagram: 'https://www.instagram.com/p/Bxe7kprHjgz/',
+  instagram: 'https://www.instagram.com/vaibhavihundaibs/',
   directions: `https://www.google.com/maps/dir/?api=1&destination=${business.lat},${business.lng}&destination_place_id=${business.placeId}`,
   mapEmbed: `https://maps.google.com/maps?q=${business.lat},${business.lng}&z=16&output=embed`,
-  // TODO: if this link doesn't open the reviews panel for you, paste the
-  // "Share → Copy link" URL from the Google Business Profile here instead.
-  googleReviews: `https://search.google.com/local/reviews?placeid=${business.placeId}`,
+  // Opens the business on Google Maps, where its reviews are.
+  googleProfile: `https://www.google.com/maps/search/?api=1&query=${business.lat},${business.lng}&query_place_id=${business.placeId}`,
 }
 
 export const content = {
   // ───────────────────────── ENGLISH ─────────────────────────
   en: {
-    meta: { langName: 'English', numLocale: 'en-IN' },
+    meta: { title: 'Car Service Phaltan | Car Garage Phaltan – Vaibhavi Automotive', langName: 'English', numLocale: 'en-IN' },
     ui: {
       km: 'KM',
       call: 'Call',
@@ -261,7 +260,6 @@ export const content = {
       note: 'Anything else? (optional)',
       notePh: 'Any extra detail that helps us quote',
       submit: 'Get exact quote on WhatsApp',
-      required: 'Please choose the service, what exactly you need, and enter your car make, model and fuel type.',
       msg: { hello: 'Hello Vaibhavi Automotive, please share a quote.', service: 'Service', type: 'Need', car: 'Car', fuel: 'Fuel', year: 'Year', km: 'Km driven', note: 'Note' },
     },
     // Amenities the shop really offers (waiting area, pick-up and drop, loaner car, ...).
@@ -339,6 +337,7 @@ export const content = {
       ],
       overall: '4.8 on Google',
       overallNote: 'Based on a small number of reviews.',
+      readAll: 'Read reviews on Google',
     },
     visit: {
       title: 'Visit us in Tambmal, Phaltan',
@@ -377,7 +376,7 @@ export const content = {
       callInstead: 'Or call us instead',
       hint: 'WhatsApp opens with your booking request ready. Press send, we confirm the slot.',
       errors: {
-        required: 'Please fill in every field.',
+        required: 'Please fill this in.',
         phone: 'Please enter a valid 10-digit mobile number.',
         closed: 'We are closed on Tuesdays. Please pick another day.',
         past: 'Please pick today or a later date.',
@@ -409,7 +408,7 @@ export const content = {
 
   // ───────────────────────── मराठी ─────────────────────────
   mr: {
-    meta: { langName: 'मराठी', numLocale: 'mr-IN-u-nu-deva' },
+    meta: { title: 'कार सर्विस फलटण | कार गॅरेज फलटण – वैभवी ऑटोमोटिव्ह', langName: 'मराठी', numLocale: 'mr-IN-u-nu-deva' },
     ui: {
       km: 'किमी',
       call: 'कॉल करा',
@@ -627,7 +626,6 @@ export const content = {
       note: 'आणखी काही? (ऐच्छिक)',
       notePh: 'खर्च सांगण्यास उपयोगी पडेल अशी माहिती',
       submit: 'व्हॉट्सॲपवर अचूक खर्च विचारा',
-      required: 'कृपया सेवा, नक्की काय हवे आहे, तसेच गाडीची कंपनी, मॉडेल आणि इंधन प्रकार लिहा.',
       msg: { hello: 'नमस्कार वैभवी ऑटोमोटिव्ह, कृपया खर्चाचा अंदाज कळवा.', service: 'सेवा', type: 'गरज', car: 'गाडी', fuel: 'इंधन', year: 'वर्ष', km: 'चाललेले किमी', note: 'टीप' },
     },
     // Leave `items` EMPTY until the owner confirms; the section stays hidden.
@@ -705,6 +703,7 @@ export const content = {
       ],
       overall: 'Google वर ४.८',
       overallNote: 'मर्यादित संख्येतील रिव्ह्यूवर आधारित.',
+      readAll: 'Google वर रिव्ह्यू वाचा',
     },
     visit: {
       title: 'तांबमाळ, फलटण येथे भेट द्या',
@@ -743,7 +742,7 @@ export const content = {
       callInstead: 'किंवा कॉल करा',
       hint: 'तुमची बुकिंग विनंती तयार होऊन व्हॉट्सॲप उघडेल. सेंड दाबा, आम्ही वेळ कन्फर्म करू.',
       errors: {
-        required: 'कृपया सर्व माहिती भरा.',
+        required: 'कृपया ही माहिती भरा.',
         phone: 'कृपया वैध १० अंकी मोबाइल नंबर लिहा.',
         closed: 'मंगळवारी आम्ही बंद असतो. कृपया दुसरा दिवस निवडा.',
         past: 'कृपया आजची किंवा पुढील तारीख निवडा.',

@@ -17,14 +17,24 @@ function indiaNow() {
   return { day, hour: Number(get('hour')) }
 }
 
-// Live status for the hero, e.g. { open: true, head: 'Open now', tail: 'closes at 8 PM' }.
-// Skips the weekly closed day (business.closedDay) and re-checks every minute.
-export function useShopStatus(t) {
-  const [now, setNow] = useState(indiaNow)
+// Current { day, hour } in India, re-checked every minute. Null in the pre-rendered HTML and on
+// first render, because the build cannot know when the page will be opened.
+export function useIndiaNow() {
+  const [now, setNow] = useState(null)
   useEffect(() => {
-    const id = setInterval(() => setNow(indiaNow()), 60_000)
+    const tick = () => setNow(indiaNow())
+    tick()
+    const id = setInterval(tick, 60_000)
     return () => clearInterval(id)
   }, [])
+  return now
+}
+
+// Live status for the hero, e.g. { open: true, head: 'Open now', tail: 'closes at 8 PM' }.
+// Skips the weekly closed day (business.closedDay) ; null until the time is known.
+export function useShopStatus(t) {
+  const now = useIndiaNow()
+  if (!now) return null
 
   const s = t.status
   const openDay = (d) => d !== business.closedDay

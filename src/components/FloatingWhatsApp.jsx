@@ -9,7 +9,7 @@ export default function FloatingWhatsApp({ t }) {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.floatingWa}
-      className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-wa px-4 py-3 font-bold text-white shadow-xl hover:bg-wa-dark sm:hidden"
+      className="fixed bottom-4 right-4 z-50 inline-flex items-center gap-2 rounded-full bg-wa px-4 py-3 font-bold text-ink shadow-xl hover:bg-wa-dark sm:hidden"
     >
       <WhatsAppIcon width={24} height={24} />
       {t.floatingWa}

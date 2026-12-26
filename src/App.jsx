@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useScrollProgress, useSpotlight } from './lib/hooks'
+import { langFromPath, langHref } from './lib/helpers'
 import { content } from './content'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -18,17 +19,7 @@ import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import ScrollToTop from './components/ScrollToTop'
 
-function initialLang() {
-  try {
-    const saved = localStorage.getItem('lang')
-    if (saved === 'en' || saved === 'mr') return saved
-  } catch {
-    /* storage can be blocked; ignore */
-  }
-  return navigator.language?.toLowerCase().startsWith('mr') ? 'mr' : 'en'
-}
-
-export default function App() {
+export default function App({ initialLang }) {
   const [lang, setLang] = useState(initialLang)
   const t = content[lang]
   const progress = useRef(null)
@@ -37,12 +28,26 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = lang
-    try {
-      localStorage.setItem('lang', lang)
-    } catch {
-      /* ignore */
-    }
+    document.title = content[lang].meta.title
   }, [lang])
+
+  // Back/forward between the two language URLs.
+  useEffect(() => {
+    const onPop = () => setLang(langFromPath())
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  // Switch in place, so scroll position and a half-filled form are kept.
+  function switchLang(next) {
+    try {
+      localStorage.setItem('lang', next)
+    } catch {
+      /* storage can be blocked; ignore */
+    }
+    history.pushState(null, '', langHref(next))
+    setLang(next)
+  }
 
   return (
     <>
@@ -51,7 +56,7 @@ export default function App() {
         aria-hidden="true"
         className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left scale-x-0 bg-accent"
       />
-      <Header t={t} lang={lang} setLang={setLang} />
+      <Header t={t} lang={lang} switchLang={switchLang} />
       <main>
         <Hero t={t} />
         <TrustStrip t={t} />

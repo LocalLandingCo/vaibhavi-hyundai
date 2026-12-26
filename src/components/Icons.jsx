@@ -37,13 +37,18 @@ export const ClockIcon = (p) => (
   </svg>
 )
 
-export const Stars = ({ count = 5, className = '' }) => (
-  <span className={`inline-flex ${className}`} aria-hidden="true">
-    {Array.from({ length: count }).map((_, i) => (
-      <StarIcon key={i} width={16} height={16} />
-    ))}
-  </span>
-)
+// Star row filled to match the rating, e.g. 4.8 out of 5.
+export const Stars = ({ value = 5, className = '' }) => {
+  const row = Array.from({ length: 5 }, (_, i) => <StarIcon key={i} width={16} height={16} className="shrink-0" />)
+  return (
+    <span className={`relative inline-flex ${className}`} aria-hidden="true">
+      <span className="flex text-slate-300">{row}</span>
+      <span className="absolute inset-y-0 left-0 flex overflow-hidden" style={{ width: `${(value / 5) * 100}%` }}>
+        {row}
+      </span>
+    </span>
+  )
+}
 
 export const InstagramIcon = (p) => (
   <svg {...base} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...p}>

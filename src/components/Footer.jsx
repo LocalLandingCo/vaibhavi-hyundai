@@ -1,9 +1,13 @@
+import { useEffect, useState } from 'react'
 import { business } from '../content'
 import { telLink } from '../lib/helpers'
 import { LogoMarkOnDark } from './Logo'
 
 export default function Footer({ t }) {
   const f = t.footer
+  // Set in the browser: a year baked in at build time would go stale.
+  const [year, setYear] = useState('')
+  useEffect(() => setYear(new Date().getFullYear()), [])
   return (
     <footer className="bg-ink pb-24 pt-12 text-slate-300 sm:pb-12">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2">
@@ -37,7 +41,7 @@ export default function Footer({ t }) {
       </div>
       <div className="mx-auto mt-10 max-w-6xl border-t border-slate-700 px-4 pt-5 text-xs text-slate-400">
         <p>
-          © {new Date().getFullYear()} {business.name}. {f.rights}
+          © {year} {business.name}. {f.rights}
         </p>
         <p className="mt-2 flex items-center gap-1.5">
           {f.builtWith}
