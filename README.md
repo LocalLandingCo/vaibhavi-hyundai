@@ -10,7 +10,7 @@ React + Vite + Tailwind. Fully static: no server, no database, no API keys. Depl
 ├── .github/workflows/deploy.yml   # build + deploy to GitHub Pages
 ├── public/
 │   ├── favicon.svg
-│   ├── CNAME.example              # custom-domain template (see below)
+│   ├── CNAME.example              # not used by the Actions deploy
 │   └── photos/placeholder.svg     # replace with real photos
 ├── src/
 │   ├── content.js                 # ALL copy (en + mr) and business facts
@@ -52,7 +52,7 @@ English lives at `/` and Marathi at `/mr/`. `npm run build` renders both to plai
 
 ## How the base path works
 
-`vite.config.js` sets `base` like this:
+The deploy workflow reads the path from the repo's Pages settings and passes it as `VITE_BASE`, so it is right for both `github.io` and a custom domain. `vite.config.js` then sets `base` like this:
 
 | Situation | Base |
 |---|---|
@@ -75,13 +75,12 @@ The workflow runs `npm ci`, builds, and deploys with `actions/configure-pages`, 
 
 ## Custom domain (optional)
 
-1. Copy `public/CNAME.example` to `public/CNAME`, delete the comment lines, and leave only your domain (for example `www.example.com`). A real `CNAME` file must contain nothing else.
-2. In the repo go to **Settings → Secrets and variables → Actions → Variables** and add a variable `VITE_BASE` with value `/`.
-3. At your DNS provider:
+1. At your DNS provider:
    - **Subdomain (`www`)**: add a `CNAME` record, host `www`, pointing to `<your-username>.github.io`.
    - **Apex domain (`example.com`)**: add `A` records to GitHub Pages' IPs `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (and optionally the matching `AAAA` records). Check GitHub's Pages docs in case these have changed.
-4. In **Settings → Pages**, enter the custom domain and tick **Enforce HTTPS** once the certificate is ready.
-5. Push to `main` so the site rebuilds with the `/` base.
+2. In **Settings → Pages**, enter the custom domain (only once you own it). No `CNAME` file is needed, because the site is deployed by GitHub Actions.
+3. Run **Actions → Deploy to GitHub Pages → Run workflow**. The build reads the new address from the Pages settings.
+4. Back in **Settings → Pages**, tick **Enforce HTTPS** once the certificate is ready.
 
 ## Swap in real photos
 
