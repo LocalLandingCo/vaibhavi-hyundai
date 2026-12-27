@@ -57,7 +57,8 @@ English lives at `/` and Marathi at `/mr/`. `npm run build` renders both to plai
 | Situation | Base |
 |---|---|
 | `VITE_BASE` is set (for example `/`) | that value |
-| `npm run build` with no `VITE_BASE` | `/<repo-name>/` (the `github.io` URL) |
+| `npm run build` in a repo named `<your-username>.github.io` | `/` |
+| `npm run build` in any other repo, no `VITE_BASE` | `/<repo-name>/` (the `github.io` URL) |
 | `npm run dev` | `/` |
 
 Images use the `asset()` helper (it prefixes `import.meta.env.BASE_URL`), and `index.html` uses `%BASE_URL%`. Never write `/photos/...` by hand.
@@ -67,7 +68,8 @@ Images use the `asset()` helper (it prefixes `import.meta.env.BASE_URL`), and `i
 1. Create a **public** repository on GitHub and push this project to the `main` branch.
 2. In the repo go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 3. Push to `main` (or run **Actions → Deploy to GitHub Pages → Run workflow**).
-4. When the run finishes, the site is at `https://<your-username>.github.io/<repo-name>/`.
+4. When the run finishes, the site is at `https://<your-username>.github.io/<repo-name>/`,
+   or `https://<your-username>.github.io/` if the repo itself is named `<your-username>.github.io`.
 
 The workflow runs `npm ci`, builds, and deploys with `actions/configure-pages`, `actions/upload-pages-artifact` and `actions/deploy-pages`. If GitHub has since released newer major versions of these actions, bump the `@vN` numbers in `deploy.yml`.
 

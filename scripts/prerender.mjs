@@ -5,7 +5,7 @@ import { build } from 'vite'
 
 // Public address of the site. The deploy workflow passes the real one (custom domain included).
 const site =
-  (process.env.SITE_URL || 'https://locallandingco.github.io/vaibhavi-hyundai')
+  (process.env.SITE_URL || 'https://vaibhaviautomotive.github.io')
     .replace(/^http:/, 'https:')
     .replace(/\/*$/, '') + '/'
 
