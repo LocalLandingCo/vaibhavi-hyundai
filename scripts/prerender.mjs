@@ -1,5 +1,5 @@
 // Runs after `vite build`. Fills dist/index.html (English) and dist/mr/index.html (Marathi) with
-// the real page HTML and SEO tags, and writes sitemap.xml and robots.txt.
+// the real page HTML, SEO tags and styles, and writes sitemap.xml and robots.txt.
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { build } from 'vite'
 
@@ -18,11 +18,22 @@ const { render, headTags, redirectScript, base, LANGS } = await import(
   new URL(`../${ssrDir}/entry-server.js`, import.meta.url)
 )
 
-const template = await readFile('dist/index.html', 'utf8')
 function fill(html, pattern, value) {
   if (!html.match(pattern)) throw new Error(`prerender: ${pattern} not found in dist/index.html`)
   return html.replace(pattern, () => value)
 }
+
+// Put the stylesheet inside the page. It is small, and as a separate file it holds back the first
+// paint by a whole extra download on slow phones. Its font URLs are absolute, so they still work.
+let template = await readFile('dist/index.html', 'utf8')
+const cssLink = /<link rel="stylesheet"[^>]*href="[^"]*\/(assets\/[^"]+\.css)"[^>]*>/
+const cssFile = template.match(cssLink)?.[1]
+if (!cssFile) throw new Error('prerender: stylesheet link not found in dist/index.html')
+const css = (await readFile(`dist/${cssFile}`, 'utf8')).trim()
+if (/<\/style/i.test(css)) throw new Error('prerender: stylesheet cannot be inlined, it contains </style')
+template = fill(template, cssLink, `<style>${css}</style>`)
+if (cssLink.test(template)) throw new Error('prerender: expected only one stylesheet')
+await rm(`dist/${cssFile}`)
 
 for (const lang of LANGS) {
   let html = fill(template, /<html lang="en">/, `<html lang="${lang}">`)
