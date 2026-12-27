@@ -16,16 +16,20 @@ function Milestone({ m, className = '' }) {
   )
 }
 
-// Phones get a 9:16 centre crop (~0.3 MB) instead of the 16:9 desktop file (~1.8 MB):
+// Phones get a 9:16 centre crop (~0.3 MB) instead of the 16:9 desktop file (~1.5 MB):
 // a portrait hero only ever shows the middle of a landscape frame anyway.
 const PHONE = '(max-width: 767px)'
 const SLOW = ['slow-2g', '2g', '3g']
+// The browser's own speed estimate is often missing or wrong on a first visit, so a page that
+// took longer than this to load also counts as a slow network.
+const SLOW_LOAD_MS = 4000
+const loadedSlowly = () => performance.getEntriesByType('navigation')[0]?.loadEventStart > SLOW_LOAD_MS
 
 // Muted looping background video. The poster image is the real hero (and the LCP); the video
 // only starts after the page has finished loading, so it never competes with text, fonts or
 // the poster. Skipped entirely (poster only) for reduced motion, data saver and slow networks.
 function HeroVideo() {
-  const [src, setSrc] = useState(null)
+  const [sources, setSources] = useState(null)
   const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
@@ -33,14 +37,16 @@ function HeroVideo() {
     const conn = navigator.connection
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (conn?.saveData || SLOW.includes(conn?.effectiveType)) return
-    const start = () =>
-      setSrc({
-        webm: asset(phone ? 'videos/hero-mobile.webm' : 'videos/hero.webm'),
-        mp4: asset(phone ? 'videos/hero-mobile.mp4' : 'videos/hero.mp4'),
-      })
+    // Browsers play the first format they support, so the smaller file goes first.
+    const webm = { src: asset(phone ? 'videos/hero-mobile.webm' : 'videos/hero.webm'), type: 'video/webm' }
+    const mp4 = { src: asset(phone ? 'videos/hero-mobile.mp4' : 'videos/hero.mp4'), type: 'video/mp4' }
+    const start = () => setSources(phone ? [webm, mp4] : [mp4, webm])
     // Wait for the load event, then a quiet moment, before fetching any video bytes.
     let idle
-    const later = () => (idle = (window.requestIdleCallback || setTimeout)(start, { timeout: 2000 }))
+    const later = () => {
+      if (loadedSlowly()) return
+      idle = (window.requestIdleCallback || setTimeout)(start, { timeout: 2000 })
+    }
     if (document.readyState === 'complete') later()
     else window.addEventListener('load', later, { once: true })
     return () => {
@@ -62,7 +68,7 @@ function HeroVideo() {
           className="hero-settle h-full w-full object-cover"
         />
       </picture>
-      {src && (
+      {sources && (
         <video
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${playing ? 'opacity-100' : 'opacity-0'}`}
           autoPlay
@@ -72,8 +78,9 @@ function HeroVideo() {
           preload="auto"
           onPlaying={() => setPlaying(true)}
         >
-          <source src={src.webm} type="video/webm" />
-          <source src={src.mp4} type="video/mp4" />
+          {sources.map((s) => (
+            <source key={s.src} {...s} />
+          ))}
         </video>
       )}
       <div className="absolute inset-0 bg-gradient-to-br from-brand-900/85 via-brand-800/75 to-brand-700/60" />
