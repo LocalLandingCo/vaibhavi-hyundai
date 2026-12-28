@@ -172,6 +172,11 @@
     }
   }
 
+  /* Scroll-in animations: visible by default, hidden only by .is-out (see useReveal). */
+  .is-out :is(.mask-line > span, .fade-late, .draw-x, .draw-y, .pop) {
+    transition: none;
+  }
+
   /* Headlines rise out of a mask instead of fading up. */
   .mask-line {
     display: block;
@@ -181,18 +186,16 @@
   }
   .mask-line > span {
     display: block;
-    transform: translateY(110%);
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
   }
-  .is-in .mask-line > span {
-    transform: none;
+  .is-out .mask-line > span {
+    transform: translateY(110%);
   }
   .fade-late {
-    opacity: 0;
     transition: opacity 0.8s ease-out 0.25s;
   }
-  .is-in .fade-late {
-    opacity: 1;
+  .is-out .fade-late {
+    opacity: 0;
   }
 
   /* Hero video settles in slowly after load. */
@@ -220,28 +223,26 @@
 
   /* How it works: the road draws once, then each stone pops in along it. */
   .draw-x {
-    transform: scaleX(0);
     transform-origin: left center;
     transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
   }
   .draw-y {
-    transform: scaleY(0);
     transform-origin: center top;
     transition: transform 1.2s cubic-bezier(0.65, 0, 0.35, 1);
   }
-  .is-in .draw-x,
-  .is-in .draw-y {
-    transform: none;
+  .is-out .draw-x {
+    transform: scaleX(0);
+  }
+  .is-out .draw-y {
+    transform: scaleY(0);
   }
   .pop {
-    opacity: 0;
-    transform: translateY(10px);
     transition: opacity 0.4s ease-out, transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
     transition-delay: calc(var(--i, 0) * 180ms + 200ms);
   }
-  .is-in .pop {
-    opacity: 1;
-    transform: none;
+  .is-out .pop {
+    opacity: 0;
+    transform: translateY(10px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
