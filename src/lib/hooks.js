@@ -50,17 +50,21 @@ export function useShopStatus(t) {
   return { open: false, head: s.closedNow, tail }
 }
 
-// Returns [ref, 'is-in'] once the element has scrolled into view (CSS runs the animation).
+// Scroll-in animation. Everything is visible by default, so the text still shows if this script
+// never loads. Once running, it hides only what is still below the screen ('is-out') and
+// animates it in when scrolled to ('is-in').
 export function useReveal() {
   const ref = useRef(null)
-  const [inView, setInView] = useState(false)
+  const [state, setState] = useState('')
   useEffect(() => {
     const el = ref.current
-    if (!el || !('IntersectionObserver' in window)) return setInView(true)
+    if (!el || !('IntersectionObserver' in window)) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return // already seen: leave it alone
+    setState('is-out')
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true)
+          setState('is-in')
           io.disconnect()
         }
       },
@@ -69,7 +73,7 @@ export function useReveal() {
     io.observe(el)
     return () => io.disconnect()
   }, [])
-  return [ref, inView ? 'is-in' : '']
+  return [ref, state]
 }
 
 // Cards marked `.spot` get a soft light that follows the pointer (CSS reads --mx / --my).
